@@ -8,7 +8,7 @@ export const site = {
   phone: "+919876543210",
   phoneDisplay: "+91 98765 43210",
 
-  whatsapp: "919876543210",
+  whatsapp: "9549606023",
 
   email: "hello@sagarmurtiart.com",
 
