@@ -1,13 +1,14 @@
-import { Phone, Mail, MessageCircle } from "lucide-react";
+import { Phone, Mail, MessageCircle, Images, Info } from "lucide-react";
 import type { Product } from "../types";
 import { whatsappLink, callLink, emailLink } from "../data/site";
 
 interface Props {
   product: Product;
   onOpen?: (product: Product) => void;
+  onInfo?: (product: Product) => void;
 }
 
-export default function ProductCard({ product, onOpen }: Props) {
+export default function ProductCard({ product, onOpen, onInfo }: Props) {
   const message =
     `Hi, I am interested in the ${product.name}.\n\n` +
     `Category: ${product.category}\n` +
@@ -39,20 +40,34 @@ export default function ProductCard({ product, onOpen }: Props) {
           </span>
         )}
 
-        {/* View All Photos button — bottom right */}
-        <button
-          onClick={() => onOpen?.(product)}
-          className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm text-charcoal text-[10px] sm:text-xs font-medium px-2 py-1 sm:px-3 sm:py-1.5 rounded-full shadow hover:bg-gold hover:text-white transition-colors"
-          aria-label={`View all photos of ${product.name}`}
-        >
-          View Photos
-        </button>
+        {/* Stacked action buttons — bottom right */}
+        <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 flex flex-col items-end gap-1.5">
+          {/* More Info — with info icon */}
+          <button
+            onClick={() => onInfo?.(product)}
+            className="inline-flex items-center justify-center gap-1 bg-white/95 backdrop-blur-sm text-charcoal text-[10px] sm:text-xs font-medium py-1 sm:py-1.5 px-2 sm:px-3 rounded-full shadow hover:bg-gold hover:text-white transition-colors min-w-[88px] sm:min-w-[120px]"
+            aria-label={`More info about ${product.name}`}
+          >
+            <Info size={12} />
+            More Info
+          </button>
+
+          {/* View All Photos — with photo icon */}
+          <button
+            onClick={() => onOpen?.(product)}
+            className="inline-flex items-center justify-center gap-1 bg-white/95 backdrop-blur-sm text-charcoal text-[10px] sm:text-xs font-medium py-1 sm:py-1.5 px-2 sm:px-3 rounded-full shadow hover:bg-gold hover:text-white transition-colors min-w-[88px] sm:min-w-[120px]"
+            aria-label={`View all photos of ${product.name}`}
+          >
+            <Images size={12} />
+            View All
+          </button>
+        </div>
       </div>
 
-      {/* Content */}
+      {/* Content — compact */}
       <div className="p-3 sm:p-5 flex flex-col flex-1">
-        {/* Name + Price in one row */}
-        <div className="flex items-start justify-between gap-2 mb-1.5 sm:mb-2">
+        {/* Name + Price row */}
+        <div className="flex items-start justify-between gap-2 mb-2">
           <h3 className="font-serif text-sm sm:text-lg font-semibold text-charcoal leading-tight line-clamp-2 flex-1">
             {product.name}
           </h3>
@@ -61,62 +76,37 @@ export default function ProductCard({ product, onOpen }: Props) {
           </p>
         </div>
 
-        {/* Size + Material (compact on mobile) */}
-        <div className="space-y-0.5 sm:space-y-1 mb-2 sm:mb-3 text-[11px] sm:text-sm">
-          <div className="flex justify-between text-charcoal/70">
-            <span className="font-medium text-charcoal/50">Size</span>
-            <span className="text-right">{product.size}</span>
-          </div>
-          <div className="flex justify-between text-charcoal/70">
-            <span className="font-medium text-charcoal/50">Material</span>
-            <span className="text-right line-clamp-1">{product.material}</span>
-          </div>
-        </div>
-
-        {/* Description (mobile: shorter) */}
-        <p className="text-charcoal/70 text-[11px] sm:text-sm leading-snug sm:leading-relaxed mb-2 sm:mb-4 line-clamp-2 sm:line-clamp-3">
-          {product.description}
+        {/* Size + Material — one compact line */}
+        <p className="text-[10px] sm:text-xs text-charcoal/60 mb-3">
+          {product.size} · {product.material}
         </p>
 
-        {/* Features — 2 columns on mobile, single column on desktop */}
-        {product.features?.length > 0 && (
-          <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-2 gap-y-0.5 sm:gap-y-1.5 mb-3 sm:mb-5 text-[10px] sm:text-sm text-charcoal/70">
-            {product.features.slice(0, 4).map((feature) => (
-              <li key={feature} className="flex items-start gap-1 sm:gap-2">
-                <span className="text-gold mt-0.5 shrink-0">✓</span>
-                <span className="line-clamp-1">{feature}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {/* CTA buttons */}
+        {/* CTAs at the bottom */}
         <div className="mt-auto grid grid-cols-2 gap-1.5 sm:gap-2">
-          {/* Mobile: Call Now | Desktop: Email Us */}
+          {/* Mobile: Call | Desktop: Email */}
           <a
             href={callLink}
-            className="sm:hidden flex items-center justify-center gap-1 bg-charcoal text-white py-1.5 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-medium hover:bg-charcoal/90 transition-colors"
+            className="sm:hidden flex items-center justify-center gap-1 bg-charcoal text-white py-2 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-medium hover:bg-charcoal/90 transition-colors"
             aria-label="Call Now"
           >
-            <Phone size={12} className="sm:hidden" />
+            <Phone size={12} />
             Call
           </a>
-
           <a
             href={emailLink}
-            className="hidden sm:flex items-center justify-center gap-1.5 bg-charcoal text-white py-1.5 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-medium hover:bg-charcoal/90 transition-colors"
+            className="hidden sm:flex items-center justify-center gap-1.5 bg-charcoal text-white py-2 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-medium hover:bg-charcoal/90 transition-colors"
             aria-label="Email Us"
           >
             <Mail size={12} />
             Email
           </a>
 
-          {/* WhatsApp — always visible */}
+          {/* WhatsApp */}
           <a
             href={whatsappLink(message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1 bg-gold text-white py-1.5 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-medium hover:bg-gold-light transition-colors"
+            className="flex items-center justify-center gap-1 bg-gold text-white py-2 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-medium hover:bg-gold-light transition-colors"
             aria-label="Enquire on WhatsApp"
           >
             <MessageCircle size={12} />
