@@ -36,8 +36,11 @@ export default function ProductInfoModal({ product, onClose }: Props) {
     `Category: ${product.category}\n` +
     `Price: ${product.priceDisplay}\n` +
     `Size: ${product.size}\n` +
-    `Material: ${product.material}\n\n` +
-    `Please share more details.`;
+    `Material: ${product.material}\n` +
+    (product.customizable
+      ? `\nI would like a custom size. Please share options.`
+      : "") +
+    `\n\nPlease share more details.`;
 
   return (
     <div
@@ -69,7 +72,25 @@ export default function ProductInfoModal({ product, onClose }: Props) {
 
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
-          {/* Custom Size badge — highlighted at top */}
+          {/* Price + Size */}
+          <div className="flex items-center justify-between gap-4 bg-ivory rounded-xl p-4">
+            <div>
+              <p className="text-xs uppercase tracking-widest text-charcoal/50 font-semibold mb-1">
+                Price
+              </p>
+              <p className="text-gold font-serif text-2xl font-bold">
+                {product.priceDisplay}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-xs uppercase tracking-widest text-charcoal/50 font-semibold mb-1">
+                Size
+              </p>
+              <p className="text-charcoal font-semibold">{product.size}</p>
+            </div>
+          </div>
+
+          {/* Custom Size Available */}
           {product.customizable && (
             <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-800 text-sm font-semibold px-3 py-2.5 rounded-lg">
               <Ruler size={16} className="shrink-0" />
@@ -87,20 +108,12 @@ export default function ProductInfoModal({ product, onClose }: Props) {
             </p>
           </div>
 
-          {/* Size + Material */}
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <h4 className="text-xs uppercase tracking-widest text-charcoal/50 font-semibold mb-1">
-                Size
-              </h4>
-              <p className="text-charcoal text-sm">{product.size}</p>
-            </div>
-            <div>
-              <h4 className="text-xs uppercase tracking-widest text-charcoal/50 font-semibold mb-1">
-                Material
-              </h4>
-              <p className="text-charcoal text-sm">{product.material}</p>
-            </div>
+          {/* Material */}
+          <div>
+            <h4 className="text-xs uppercase tracking-widest text-charcoal/50 font-semibold mb-1">
+              Material
+            </h4>
+            <p className="text-charcoal text-sm">{product.material}</p>
           </div>
 
           {/* Features */}
@@ -122,14 +135,6 @@ export default function ProductInfoModal({ product, onClose }: Props) {
               </ul>
             </div>
           )}
-
-          {/* Price big display */}
-          <div className="bg-ivory rounded-xl p-4 flex items-center justify-between">
-            <span className="text-charcoal/60 text-sm">Price</span>
-            <span className="text-gold font-serif text-2xl font-bold">
-              {product.priceDisplay}
-            </span>
-          </div>
         </div>
 
         {/* Sticky CTAs */}

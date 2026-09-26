@@ -164,14 +164,21 @@ export default function ProductModal({ product, onClose }: Props) {
             <span className="text-xs uppercase tracking-widest text-gold font-semibold">
               {product.category}
             </span>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-charcoal mt-1 mb-2">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-charcoal mt-1 mb-3">
               {product.name}
             </h3>
-            <p className="text-gold text-2xl font-semibold mb-3">
-              {product.priceDisplay}
-            </p>
 
-            {/* Custom Size Available badge */}
+            {/* Price + Size in one row */}
+            <div className="flex items-center justify-between gap-4 mb-3">
+              <p className="text-gold text-2xl font-semibold">
+                {product.priceDisplay}
+              </p>
+              <p className="text-sm text-charcoal/70 whitespace-nowrap">
+                Size: <span className="font-semibold text-charcoal">{product.size}</span>
+              </p>
+            </div>
+
+            {/* Custom Size Available */}
             {product.customizable && (
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-full">
                 <Ruler size={12} />

@@ -14,8 +14,11 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
     `Category: ${product.category}\n` +
     `Price: ${product.priceDisplay}\n` +
     `Size: ${product.size}\n` +
-    `Material: ${product.material}\n\n` +
-    `Please share more details.`;
+    `Material: ${product.material}\n` +
+    (product.customizable
+      ? `\nI would like a custom size. Please share options.`
+      : "") +
+    `\n\nPlease share more details.`;
 
   return (
     <div className="group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-charcoal/5 hover:border-gold/30 hover:shadow-lg transition-all duration-300 flex flex-col">
@@ -42,7 +45,6 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
 
         {/* Stacked action buttons — bottom right */}
         <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 flex flex-col items-end gap-1.5">
-          {/* More Info */}
           <button
             onClick={() => onInfo?.(product)}
             className="inline-flex items-center justify-center gap-1 bg-white/95 backdrop-blur-sm text-charcoal text-[10px] sm:text-xs font-medium py-1 sm:py-1.5 px-2 sm:px-3 rounded-full shadow hover:bg-gold hover:text-white transition-colors min-w-[88px] sm:min-w-[120px]"
@@ -52,7 +54,6 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
             More Info
           </button>
 
-          {/* View All Photos */}
           <button
             onClick={() => onOpen?.(product)}
             className="inline-flex items-center justify-center gap-1 bg-white/95 backdrop-blur-sm text-charcoal text-[10px] sm:text-xs font-medium py-1 sm:py-1.5 px-2 sm:px-3 rounded-full shadow hover:bg-gold hover:text-white transition-colors min-w-[88px] sm:min-w-[120px]"
@@ -66,22 +67,29 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
 
       {/* Content */}
       <div className="p-3 sm:p-5 flex flex-col flex-1">
-        <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="font-serif text-sm sm:text-lg font-semibold text-charcoal leading-tight line-clamp-2 flex-1">
-            {product.name}
-          </h3>
-          <p className="text-gold font-semibold text-sm sm:text-xl whitespace-nowrap shrink-0">
+        {/* Name */}
+        <h3 className="font-serif text-sm sm:text-lg font-semibold text-charcoal leading-tight line-clamp-2 mb-2">
+          {product.name}
+        </h3>
+
+        {/* Price + Size in one row */}
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <p className="text-gold font-semibold text-sm sm:text-xl whitespace-nowrap">
             {product.priceDisplay}
+          </p>
+          <p className="text-[10px] sm:text-xs text-charcoal/60 whitespace-nowrap">
+            {product.size}
           </p>
         </div>
 
-        <p className="text-[10px] sm:text-xs text-charcoal/60 mb-2">
-          {product.size} · {product.material}
+        {/* Material */}
+        <p className="text-[10px] sm:text-xs text-charcoal/60 mb-3">
+          {product.material}
         </p>
 
-        {/* Custom Size Available — text line */}
+        {/* Custom Size Available */}
         {product.customizable && (
-          <p className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-medium text-green-700 bg-green-50 border border-green-200 px-2 py-1 rounded-full w-fit mb-3">
+          <p className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-green-700 bg-green-50 border border-green-200 px-2 py-1 rounded-full w-fit mb-3">
             <Ruler size={11} />
             <span className="hidden sm:inline">Custom Size Available</span>
             <span className="sm:hidden">Custom Size</span>
