@@ -33,15 +33,15 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
           {product.category}
         </span>
 
-        {/* Custom Size badge — top right */}
-        {product.customizable && (
-          <span className="absolute top-2 right-2 sm:top-3 sm:right-3 inline-flex items-center gap-1 bg-green-50 border border-green-300 text-green-700 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-sm">
-            <Ruler size={10} className="sm:hidden" />
-            <Ruler size={12} className="hidden sm:block" />
-            <span className="hidden sm:inline">Custom Size Available</span>
-            <span className="sm:hidden">Custom Size</span>
-          </span>
-        )}
+        {/* Custom Size badge — bottom left */}
+{product.customizable && (
+  <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 inline-flex items-center gap-1 bg-green-50 border border-green-300 text-green-700 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-sm">
+    <Ruler size={10} className="sm:hidden" />
+    <Ruler size={12} className="hidden sm:block" />
+    <span className="hidden sm:inline">Custom Size Available</span>
+    <span className="sm:hidden">Custom Size</span>
+  </span>
+)}
 
         {/* Sold out badge — below custom badge, top right */}
         {product.available === false && (
