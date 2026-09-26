@@ -18,7 +18,7 @@ export default function Hero() {
     if (paused || total <= 1) return;
     const timer = setInterval(() => {
       setIndex((i) => (i + 1) % total);
-    }, 1000);
+    }, 1700);
     return () => clearInterval(timer);
   }, [paused, total]);
 

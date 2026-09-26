@@ -1,4 +1,4 @@
-import { Phone, Mail, MessageCircle, Images, Info } from "lucide-react";
+import { Phone, Mail, MessageCircle, Images, Info, Ruler } from "lucide-react";
 import type { Product } from "../types";
 import { whatsappLink, callLink, emailLink } from "../data/site";
 
@@ -33,16 +33,26 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
           {product.category}
         </span>
 
-        {/* Sold out badge — top right */}
+        {/* Custom Size badge — top right */}
+        {product.customizable && (
+          <span className="absolute top-2 right-2 sm:top-3 sm:right-3 inline-flex items-center gap-1 bg-green-50 border border-green-300 text-green-700 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-sm">
+            <Ruler size={10} className="sm:hidden" />
+            <Ruler size={12} className="hidden sm:block" />
+            <span className="hidden sm:inline">Custom Size Available</span>
+            <span className="sm:hidden">Custom Size</span>
+          </span>
+        )}
+
+        {/* Sold out badge — below custom badge, top right */}
         {product.available === false && (
-          <span className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-charcoal/90 text-white text-[10px] sm:text-xs font-medium px-2 py-0.5 sm:px-3 sm:py-1 rounded-full">
+          <span className="absolute top-9 right-2 sm:top-12 sm:right-3 bg-charcoal/90 text-white text-[10px] sm:text-xs font-medium px-2 py-0.5 sm:px-3 sm:py-1 rounded-full">
             Sold Out
           </span>
         )}
 
         {/* Stacked action buttons — bottom right */}
         <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 flex flex-col items-end gap-1.5">
-          {/* More Info — with info icon */}
+          {/* More Info */}
           <button
             onClick={() => onInfo?.(product)}
             className="inline-flex items-center justify-center gap-1 bg-white/95 backdrop-blur-sm text-charcoal text-[10px] sm:text-xs font-medium py-1 sm:py-1.5 px-2 sm:px-3 rounded-full shadow hover:bg-gold hover:text-white transition-colors min-w-[88px] sm:min-w-[120px]"
@@ -52,7 +62,7 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
             More Info
           </button>
 
-          {/* View All Photos — with photo icon */}
+          {/* View All Photos */}
           <button
             onClick={() => onOpen?.(product)}
             className="inline-flex items-center justify-center gap-1 bg-white/95 backdrop-blur-sm text-charcoal text-[10px] sm:text-xs font-medium py-1 sm:py-1.5 px-2 sm:px-3 rounded-full shadow hover:bg-gold hover:text-white transition-colors min-w-[88px] sm:min-w-[120px]"
@@ -64,9 +74,8 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
         </div>
       </div>
 
-      {/* Content — compact */}
+      {/* Content */}
       <div className="p-3 sm:p-5 flex flex-col flex-1">
-        {/* Name + Price row */}
         <div className="flex items-start justify-between gap-2 mb-2">
           <h3 className="font-serif text-sm sm:text-lg font-semibold text-charcoal leading-tight line-clamp-2 flex-1">
             {product.name}
@@ -76,14 +85,12 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
           </p>
         </div>
 
-        {/* Size + Material — one compact line */}
         <p className="text-[10px] sm:text-xs text-charcoal/60 mb-3">
           {product.size} · {product.material}
         </p>
 
-        {/* CTAs at the bottom */}
+        {/* CTAs */}
         <div className="mt-auto grid grid-cols-2 gap-1.5 sm:gap-2">
-          {/* Mobile: Call | Desktop: Email */}
           <a
             href={callLink}
             className="sm:hidden flex items-center justify-center gap-1 bg-charcoal text-white py-2 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-medium hover:bg-charcoal/90 transition-colors"
@@ -101,7 +108,6 @@ export default function ProductCard({ product, onOpen, onInfo }: Props) {
             Email
           </a>
 
-          {/* WhatsApp */}
           <a
             href={whatsappLink(message)}
             target="_blank"
