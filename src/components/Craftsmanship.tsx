@@ -11,16 +11,16 @@ export default function Craftsmanship() {
           description="Every sculpture passes through a careful process where traditional craftsmanship meets attention to detail."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
           {craftsmanship.map((step) => (
             <div key={step.number}>
-              <p className="font-serif text-5xl font-bold text-gold/30 mb-4">
+              <p className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-gold/30 mb-2 sm:mb-4">
                 {step.number}
               </p>
-              <h3 className="font-serif text-xl font-semibold text-charcoal mb-2">
+              <h3 className="font-serif text-sm sm:text-lg lg:text-xl font-semibold text-charcoal mb-1 sm:mb-2">
                 {step.title}
               </h3>
-              <p className="text-charcoal/70 text-sm leading-relaxed">
+              <p className="text-charcoal/70 text-[11px] sm:text-sm leading-snug sm:leading-relaxed">
                 {step.description}
               </p>
             </div>
