@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { X, Phone, Mail, MessageCircle } from "lucide-react";
+import { X, Phone, Mail, MessageCircle, Ruler } from "lucide-react";
 import type { Product } from "../types";
 import { whatsappLink, callLink, emailLink } from "../data/site";
 
@@ -69,6 +69,14 @@ export default function ProductInfoModal({ product, onClose }: Props) {
 
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+          {/* Custom Size badge — highlighted at top */}
+          {product.customizable && (
+            <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-800 text-sm font-semibold px-3 py-2.5 rounded-lg">
+              <Ruler size={16} className="shrink-0" />
+              Custom Size Available
+            </div>
+          )}
+
           {/* Description */}
           <div>
             <h4 className="text-xs uppercase tracking-widest text-charcoal/50 font-semibold mb-2">
@@ -127,7 +135,6 @@ export default function ProductInfoModal({ product, onClose }: Props) {
         {/* Sticky CTAs */}
         <div className="border-t border-charcoal/10 p-4 sm:p-5 bg-white">
           <div className="grid grid-cols-2 gap-2">
-            {/* Mobile: Call | Desktop: Email */}
             <a
               href={callLink}
               className="sm:hidden flex items-center justify-center gap-1.5 bg-charcoal text-white py-3 rounded-full text-sm font-medium hover:bg-charcoal/90 transition-colors"
@@ -146,7 +153,6 @@ export default function ProductInfoModal({ product, onClose }: Props) {
               Email Us
             </a>
 
-            {/* WhatsApp — always visible */}
             <a
               href={whatsappLink(message)}
               target="_blank"

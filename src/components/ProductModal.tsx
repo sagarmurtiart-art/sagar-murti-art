@@ -6,6 +6,7 @@ import {
   Phone,
   Mail,
   MessageCircle,
+  Ruler,
 } from "lucide-react";
 import type { Product } from "../types";
 import { whatsappLink, callLink, emailLink } from "../data/site";
@@ -58,8 +59,14 @@ export default function ProductModal({ product, onClose }: Props) {
 
   const message =
     `Hi, I am interested in the ${product.name}.\n\n` +
-    `Price: ${product.priceDisplay}\n\n` +
-    `Please share more details.`;
+    `Category: ${product.category}\n` +
+    `Price: ${product.priceDisplay}\n` +
+    `Size: ${product.size}\n` +
+    `Material: ${product.material}\n` +
+    (product.customizable
+      ? `\nI would like a custom size. Please share options.`
+      : "") +
+    `\n\nPlease share more details.`;
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -160,9 +167,17 @@ export default function ProductModal({ product, onClose }: Props) {
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-charcoal mt-1 mb-2">
               {product.name}
             </h3>
-            <p className="text-gold text-2xl font-semibold">
+            <p className="text-gold text-2xl font-semibold mb-3">
               {product.priceDisplay}
             </p>
+
+            {/* Custom Size Available badge */}
+            {product.customizable && (
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-full">
+                <Ruler size={12} />
+                Custom Size Available
+              </p>
+            )}
           </div>
 
           {/* Sticky CTAs */}
