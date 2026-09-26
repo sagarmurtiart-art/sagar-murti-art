@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Collection", href: "#collection" },
   { label: "Craftsmanship", href: "#craftsmanship" },
   { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Find Us", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -80,7 +80,9 @@ export default function Navbar() {
             ))}
             <li>
               <a
-                href={whatsappLink("Hi, I am interested in your marble sculptures.")}
+                href={whatsappLink(
+                  "Hi, I am interested in your marble sculptures."
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block bg-gold text-white text-center px-5 py-3 rounded-full font-medium"

@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Navigation } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { site, whatsappLink, callLink, emailLink } from "../data/site";
 
@@ -13,7 +13,7 @@ export default function Contact() {
         />
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact info */}
+          {/* LEFT — Contact info */}
           <div className="space-y-6">
             <div className="flex items-start gap-4">
               <MapPin className="text-gold mt-1" size={20} />
@@ -22,7 +22,11 @@ export default function Contact() {
                 <p className="text-charcoal/70 text-sm">
                   {site.address.line1}, {site.address.city}
                   <br />
-                  {site.address.state} {site.address.pincode}, {site.address.country}
+                  {site.address.state} {site.address.pincode},{" "}
+                  {site.address.country}
+                </p>
+                <p className="text-charcoal/50 text-xs mt-1">
+                  {site.address.plusCode}
                 </p>
               </div>
             </div>
@@ -66,38 +70,75 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* CTA buttons */}
-          <div className="bg-white rounded-2xl p-8 border border-charcoal/5 flex flex-col justify-center">
-            <h3 className="font-serif text-2xl font-semibold text-charcoal mb-3">
-              {site.owner}
-            </h3>
-            <p className="text-charcoal/60 text-sm mb-6">{site.name}</p>
+          {/* RIGHT — Map + CTA buttons */}
+          <div className="bg-white rounded-2xl border border-charcoal/5 overflow-hidden flex flex-col">
+  {/* Map with fallback */}
+  <div
+    className="relative overflow-hidden"
+    style={{ height: "320px", backgroundColor: "#F5F2ED" }}
+  >
+    {/* Fallback static map image */}
+    <img
+      src="https://staticmap.openstreetmap.de/staticmap.php?center=27.669036,77.071791&zoom=16&size=800x400"
+      alt="Sagar Murti Art location map"
+      className="absolute inset-0 w-full h-full object-cover"
+      onError={(e) => {
+        (e.target as HTMLImageElement).style.display = "none";
+      }}
+    />
 
-            <div className="space-y-3">
-              <a
-                href={whatsappLink(
-                  "Hi, I am interested in your marble sculptures."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-center bg-gold text-white py-3 rounded-full font-medium hover:bg-gold-light transition-colors"
-              >
-                WhatsApp Us
-              </a>
-              <a
-                href={callLink}
-                className="block text-center bg-charcoal text-white py-3 rounded-full font-medium hover:bg-charcoal/90 transition-colors"
-              >
-                Call Now
-              </a>
-              <a
-                href={emailLink}
-                className="block text-center border border-charcoal/20 text-charcoal py-3 rounded-full font-medium hover:bg-charcoal/5 transition-colors"
-              >
-                Send Email
-              </a>
-            </div>
-          </div>
+    {/* Interactive map */}
+    <iframe
+      title="Sagar Murti Art location"
+      src={site.address.mapEmbed}
+      className="absolute inset-0 w-full h-full border-0"
+      loading="lazy"
+      style={{ zIndex: 1 }}
+    />
+
+    {/* Get Directions button — bottom-right, small */}
+    <a
+      href={site.address.mapUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 bg-white text-charcoal text-xs sm:text-sm font-medium px-3 py-2 rounded-full shadow-lg hover:bg-gold hover:text-white transition-colors"
+    >
+      <Navigation size={14} />
+      Get Directions
+    </a>
+  </div>
+
+  {/* Buttons below map */}
+  <div className="p-6 sm:p-8">
+    <h3 className="font-serif text-2xl font-semibold text-charcoal mb-1">
+      {site.owner}
+    </h3>
+    <p className="text-charcoal/60 text-sm mb-6">{site.name}</p>
+
+    <div className="space-y-3">
+      <a
+        href={whatsappLink("Hi, I am interested in your marble sculptures.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block text-center bg-gold text-white py-3 rounded-full font-medium hover:bg-gold-light transition-colors"
+      >
+        WhatsApp Us
+      </a>
+      <a
+        href={callLink}
+        className="block text-center bg-charcoal text-white py-3 rounded-full font-medium hover:bg-charcoal/90 transition-colors"
+      >
+        Call Now
+      </a>
+      <a
+        href={emailLink}
+        className="block text-center border border-charcoal/20 text-charcoal py-3 rounded-full font-medium hover:bg-charcoal/5 transition-colors"
+      >
+        Send Email
+      </a>
+    </div>
+  </div>
+</div>
         </div>
       </div>
     </section>

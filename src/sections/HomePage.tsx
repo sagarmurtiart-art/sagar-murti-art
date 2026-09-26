@@ -11,6 +11,7 @@ import Contact from "../components/Contact";
 import CTA from "../components/CTA";
 import Footer from "../components/Footer";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
+import FloatingMap from "../components/FloatingMap";
 
 export default function HomePage() {
   return (
@@ -29,6 +30,7 @@ export default function HomePage() {
         <CTA />
       </main>
       <Footer />
+      <FloatingMap />
       <FloatingWhatsApp />
     </>
   );

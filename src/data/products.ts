@@ -31,7 +31,7 @@ export const products: Product[] = [
     id: "ganesha",
     name: "Lord Ganesha Murti",
     category: "Ganesha",
-    price: 40000,
+    price: 45000,
     priceDisplay: "₹40,000",
     size: "2 Feet",
     material: "Premium White Marble",
