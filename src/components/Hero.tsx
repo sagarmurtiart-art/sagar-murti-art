@@ -99,14 +99,15 @@ export default function Hero() {
       </div>
 
       {/* Experience badge — bottom-left overlay */}
-      <div className="absolute -bottom-5 -left-5 sm:-bottom-6 sm:-left-6 bg-gold text-white rounded-2xl px-5 py-4 shadow-xl z-10">
-        <p className="font-serif text-3xl sm:text-4xl font-bold leading-none">
-          20+
-        </p>
-        <p className="text-xs sm:text-sm mt-1 font-medium tracking-wide">
-          Years of Craft
-        </p>
-      </div>
+      {/* Experience badge — bottom-left overlay */}
+<div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-gold text-white rounded-xl sm:rounded-2xl px-3 py-2.5 sm:px-5 sm:py-4 shadow-xl z-10">
+  <p className="font-serif text-xl sm:text-4xl font-bold leading-none">
+    20+
+  </p>
+  <p className="text-[10px] sm:text-sm mt-0.5 sm:mt-1 font-medium tracking-wide">
+    Years of Craft
+  </p>
+</div>
 
       {/* Working since badge — top-right overlay */}
       <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-white border border-charcoal/10 rounded-xl px-4 py-2 shadow-md z-10">
