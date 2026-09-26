@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { site, whatsappLink } from "../data/site";
 
@@ -13,6 +13,21 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [showExplore, setShowExplore] = useState(false);
+
+  // Show the Explore Collection button once the user scrolls past the hero button
+  useEffect(() => {
+    const handleScroll = () => {
+      // The hero "Explore Collection" button is roughly at ~500px on mobile.
+      // Adjust this value if your hero is taller/shorter.
+      const threshold = 500;
+      setShowExplore(window.scrollY > threshold);
+    };
+
+    handleScroll(); // run once on mount
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-ivory/95 backdrop-blur-sm border-b border-charcoal/10">
@@ -43,7 +58,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
+        {/* Desktop CTA */}
         <a
           href={whatsappLink("Hi, I am interested in your marble sculptures.")}
           target="_blank"
@@ -53,14 +68,30 @@ export default function Navbar() {
           WhatsApp Us
         </a>
 
-        {/* Mobile menu button */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="lg:hidden text-charcoal"
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile: Explore Collection + menu button */}
+        <div className="flex lg:hidden items-center gap-2">
+          {/* Explore Collection button — appears on scroll */}
+          <a
+            href="#collection"
+            className={`inline-flex items-center bg-gold text-white text-xs font-medium px-3 py-2 rounded-full hover:bg-gold-light transition-all duration-300 ${
+              showExplore
+                ? "opacity-100 translate-y-0 pointer-events-auto"
+                : "opacity-0 -translate-y-2 pointer-events-none"
+            }`}
+            aria-label="Explore Collection"
+          >
+            Explore Collection
+          </a>
+
+          {/* Menu button */}
+          <button
+            onClick={() => setOpen(!open)}
+            className="text-charcoal p-1"
+            aria-label="Toggle menu"
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}

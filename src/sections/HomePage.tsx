@@ -20,8 +20,8 @@ export default function HomePage() {
       <main>
         <Hero />
         <TrustStrip />
-        <About />
         <Collection />
+        <About />
         <CustomOrder />
         <Craftsmanship />
         <WhyChooseUs />

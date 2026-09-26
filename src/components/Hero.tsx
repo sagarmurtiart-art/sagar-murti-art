@@ -1,6 +1,54 @@
+import { useEffect, useRef, useState } from "react";
+import { BadgeCheck } from "lucide-react";
 import { whatsappLink } from "../data/site";
+import { gallery } from "../data/gallery";
 
 export default function Hero() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+
+  const total = gallery.length;
+  const prev = () => setIndex((i) => (i - 1 + total) % total);
+  const next = () => setIndex((i) => (i + 1) % total);
+
+  // Auto-advance every 1 second unless paused
+  useEffect(() => {
+    if (paused || total <= 1) return;
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % total);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [paused, total]);
+
+  // Swipe handlers (mobile)
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchEndX.current = null;
+    setPaused(true);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) {
+      setPaused(false);
+      return;
+    }
+    const distance = touchStartX.current - touchEndX.current;
+    const minSwipe = 50;
+
+    if (distance > minSwipe) next();
+    else if (distance < -minSwipe) prev();
+
+    touchStartX.current = null;
+    touchEndX.current = null;
+    setPaused(false);
+  };
+
   return (
     <section id="home" className="pt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12 pb-16 lg:pb-24">
@@ -46,20 +94,59 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Image side — smaller, with experience badge */}
+          {/* Image slider side */}
           <div className="relative flex justify-center lg:justify-end">
             <div className="relative w-full max-w-sm lg:max-w-md">
-              <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-marble-gray shadow-lg">
-                <img
-                  src="/images/placeholder.png"
-                  alt="Handcrafted marble sculpture"
-                  className="w-full h-full object-cover"
-                  loading="eager"
-                />
+              {/* Slider container */}
+              <div
+                className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-marble-gray shadow-lg"
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+              >
+                {/* Slides */}
+                {gallery.map((item, i) => (
+                  <img
+                    key={item.id}
+                    src={item.image}
+                    alt={item.alt}
+                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                      i === index ? "opacity-100" : "opacity-0"
+                    }`}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    draggable={false}
+                  />
+                ))}
+
+                {/* Trustified badge — bottom center */}
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm text-charcoal text-xs font-semibold px-3 py-1.5 rounded-full shadow">
+                  <BadgeCheck size={14} className="text-green-600" />
+                  Trustified
+                </div>
+
+                {/* Dots — just above the badge */}
+                {total > 1 && (
+                  <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+                    {gallery.map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setIndex(i)}
+                        aria-label={`Go to photo ${i + 1}`}
+                        className={`h-2 rounded-full transition-all ${
+                          i === index
+                            ? "w-6 bg-white"
+                            : "w-2 bg-white/50 hover:bg-white/80"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Experience badge — bottom-left overlay */}
-              <div className="absolute -bottom-5 -left-5 sm:-bottom-6 sm:-left-6 bg-gold text-white rounded-2xl px-5 py-4 shadow-xl">
+              <div className="absolute -bottom-5 -left-5 sm:-bottom-6 sm:-left-6 bg-gold text-white rounded-2xl px-5 py-4 shadow-xl z-10">
                 <p className="font-serif text-3xl sm:text-4xl font-bold leading-none">
                   20+
                 </p>
@@ -68,8 +155,8 @@ export default function Hero() {
                 </p>
               </div>
 
-              {/* Optional second badge — top-right */}
-              <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-white border border-charcoal/10 rounded-xl px-4 py-2 shadow-md">
+              {/* Working since badge — top-right overlay */}
+              <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-white border border-charcoal/10 rounded-xl px-4 py-2 shadow-md z-10">
                 <p className="text-xs font-semibold text-charcoal">
                   Working Since
                 </p>

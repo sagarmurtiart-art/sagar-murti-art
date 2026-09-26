@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { X, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Phone, Mail, MessageCircle } from "lucide-react";
 import type { Product } from "../types";
-import { whatsappLink } from "../data/site";
+import { whatsappLink, callLink, emailLink } from "../data/site";
 
 interface Props {
   product: Product | null;
@@ -71,13 +71,11 @@ export default function ProductModal({ product, onClose }: Props) {
     if (touchStartX.current === null || touchEndX.current === null) return;
 
     const distance = touchStartX.current - touchEndX.current;
-    const minSwipe = 50; // pixels
+    const minSwipe = 50;
 
     if (distance > minSwipe) {
-      // Swiped left → next
       next();
     } else if (distance < -minSwipe) {
-      // Swiped right → prev
       prev();
     }
 
@@ -110,7 +108,7 @@ export default function ProductModal({ product, onClose }: Props) {
             draggable={false}
           />
 
-          {/* Close button (mobile — top right of image) */}
+          {/* Close button (mobile) */}
           <button
             onClick={onClose}
             className="sm:hidden absolute top-3 right-3 bg-white/90 hover:bg-white rounded-full p-2 shadow z-20"
@@ -137,7 +135,7 @@ export default function ProductModal({ product, onClose }: Props) {
                 <ChevronRight size={22} />
               </button>
 
-              {/* Dots indicator */}
+              {/* Dots */}
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
                 {product.gallery.map((_, i) => (
                   <button
@@ -163,7 +161,7 @@ export default function ProductModal({ product, onClose }: Props) {
 
         {/* ========== DETAILS SECTION ========== */}
         <div className="flex flex-col flex-1 overflow-hidden">
-          {/* Close button (desktop — top right) */}
+          {/* Close button (desktop) */}
           <button
             onClick={onClose}
             className="hidden sm:block self-end text-charcoal/50 hover:text-charcoal p-4 pb-0"
@@ -172,7 +170,7 @@ export default function ProductModal({ product, onClose }: Props) {
             <X size={22} />
           </button>
 
-          {/* Scrollable content area */}
+          {/* Scrollable content */}
           <div className="flex-1 overflow-y-auto px-5 py-4 sm:px-8 sm:py-6">
             {/* Category (desktop only) */}
             <span className="hidden sm:block text-xs uppercase tracking-widest text-gold font-semibold mb-2">
@@ -189,7 +187,7 @@ export default function ProductModal({ product, onClose }: Props) {
               {product.priceDisplay}
             </p>
 
-            {/* Desktop-only extra details */}
+            {/* Size + Material (desktop full rows) */}
             <div className="hidden sm:block space-y-2 mb-5 text-sm">
               <div className="flex justify-between border-b border-charcoal/5 pb-2">
                 <span className="text-charcoal/50">Size</span>
@@ -201,12 +199,12 @@ export default function ProductModal({ product, onClose }: Props) {
               </div>
             </div>
 
-            {/* Desktop-only description */}
+            {/* Description (desktop only) */}
             <p className="hidden sm:block text-charcoal/70 text-sm leading-relaxed mb-5">
               {product.description}
             </p>
 
-            {/* Desktop-only features */}
+            {/* Features (desktop only) */}
             {product.features?.length > 0 && (
               <ul className="hidden sm:block space-y-1.5 mb-6 text-sm text-charcoal/70">
                 {product.features.map((feature) => (
@@ -218,23 +216,46 @@ export default function ProductModal({ product, onClose }: Props) {
               </ul>
             )}
 
-            {/* Mobile-only size + material line */}
-            <p className="sm:hidden text-charcoal/60 text-sm mb-2">
+            {/* Size · Material (mobile only, one line) */}
+            <p className="sm:hidden text-charcoal/60 text-sm">
               {product.size} · {product.material}
             </p>
           </div>
 
-          {/* Sticky WhatsApp CTA at the bottom */}
+          {/* ========== STICKY CTA FOOTER ========== */}
           <div className="border-t border-charcoal/10 p-4 sm:p-6 bg-white">
-            <a
-              href={whatsappLink(message)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-gold text-white py-3.5 rounded-full font-medium hover:bg-gold-light transition-colors w-full"
-            >
-              <MessageCircle size={18} />
-              Enquire on WhatsApp
-            </a>
+            <div className="grid grid-cols-2 gap-2">
+              {/* Mobile: Call Now | Desktop: Email Us */}
+              <a
+                href={callLink}
+                className="sm:hidden flex items-center justify-center gap-1.5 bg-charcoal text-white py-3 rounded-full text-sm font-medium hover:bg-charcoal/90 transition-colors"
+                aria-label="Call Now"
+              >
+                <Phone size={15} />
+                Call Now
+              </a>
+
+              <a
+                href={emailLink}
+                className="hidden sm:flex items-center justify-center gap-1.5 bg-charcoal text-white py-3 rounded-full text-sm font-medium hover:bg-charcoal/90 transition-colors"
+                aria-label="Email Us"
+              >
+                <Mail size={15} />
+                Email Us
+              </a>
+
+              {/* WhatsApp — always visible */}
+              <a
+                href={whatsappLink(message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 bg-gold text-white py-3 rounded-full text-sm font-medium hover:bg-gold-light transition-colors"
+                aria-label="Enquire on WhatsApp"
+              >
+                <MessageCircle size={15} />
+                Enquire
+              </a>
+            </div>
           </div>
         </div>
       </div>

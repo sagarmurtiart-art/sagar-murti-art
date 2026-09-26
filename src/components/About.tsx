@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
+import { gallery } from "../data/gallery";
 
 const marbleTypes = [
   "Makrana Marble Statue",
@@ -13,6 +15,51 @@ const marbleTypes = [
 ];
 
 export default function About() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+
+  const total = gallery.length;
+  const prev = () => setIndex((i) => (i - 1 + total) % total);
+  const next = () => setIndex((i) => (i + 1) % total);
+
+  // Auto-advance every 1 second unless paused
+  useEffect(() => {
+    if (paused || total <= 1) return;
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % total);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [paused, total]);
+
+  // Swipe handlers (mobile)
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchEndX.current = null;
+    setPaused(true);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) {
+      setPaused(false);
+      return;
+    }
+    const distance = touchStartX.current - touchEndX.current;
+    const minSwipe = 50;
+
+    if (distance > minSwipe) next();
+    else if (distance < -minSwipe) prev();
+
+    touchStartX.current = null;
+    touchEndX.current = null;
+    setPaused(false);
+  };
+
   return (
     <section id="about" className="py-20 lg:py-28 bg-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,14 +71,48 @@ export default function About() {
         />
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Left — Image */}
-          <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-marble-gray">
-            <img
-              src="/images/placeholder.png"
-              alt="Sagar Murti Art workshop"
-              className="w-full h-full object-cover"
-              loading="lazy"
-            />
+          {/* Left — Image slider */}
+          <div className="relative">
+            <div
+              className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-marble-gray shadow-lg"
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+            >
+              {/* Slides */}
+              {gallery.map((item, i) => (
+                <img
+                  key={item.id}
+                  src={item.image}
+                  alt={item.alt}
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                    i === index ? "opacity-100" : "opacity-0"
+                  }`}
+                  loading="lazy"
+                  draggable={false}
+                />
+              ))}
+
+              {/* Dots at the bottom */}
+              {total > 1 && (
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+                  {gallery.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setIndex(i)}
+                      aria-label={`Go to photo ${i + 1}`}
+                      className={`h-2 rounded-full transition-all ${
+                        i === index
+                          ? "w-6 bg-white"
+                          : "w-2 bg-white/50 hover:bg-white/80"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Right — Full story */}
