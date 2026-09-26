@@ -10,7 +10,7 @@ export const site = {
 
   whatsapp: "919549606023",
 
-  email: "hello@sagarmurtiart.com",
+  email: "sagarmurtiart@gmail.com",
 
   address: {
     line1: "Pahari Road, Sikri",
